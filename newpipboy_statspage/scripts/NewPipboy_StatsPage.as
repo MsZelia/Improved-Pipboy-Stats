@@ -18,6 +18,8 @@ package
       
       public var CollectionsTab_mc:StatsPage_CollectionsTab;
       
+      public var WorldPetsTab_mc:StatsPage_WorldPetsTab;
+      
       public var TitlesPrefixTab_mc:StatsPage_TitlesTab;
       
       public var TitlesSuffixTab_mc:StatsPage_TitlesTab;
@@ -32,8 +34,9 @@ package
          this.PerksTab_mc.SetVisibility(false);
       }
       
-      override public function onAddedToStage(aEvent:Event) : void
+      override public function onAddedToStage(param1:Event) : void
       {
+         AddTab(this.WorldPetsTab_mc);
          AddTab(this.StatusTab_mc);
          AddTab(this.EffectsTab_mc);
          AddTab(this._PerksTab);
@@ -43,12 +46,12 @@ package
          AddTab(this.TitlesSuffixTab_mc);
       }
       
-      override public function processProvider(aData:Object, aType:uint = 0) : void
+      override public function processProvider(param1:Object, param2:uint = 0) : void
       {
-         PageData = aData;
+         PageData = param1;
          if(CurrentTab != null)
          {
-            CurrentTab.processProvider(aData,aType);
+            CurrentTab.processProvider(param1,param2);
          }
       }
       
@@ -71,6 +74,9 @@ package
             case NewPipBoyShared.STATS_TAB_COLLECTIONS:
                CurrentTab = this.CollectionsTab_mc;
                break;
+            case NewPipBoyShared.STATS_TAB_WORLD_PETS:
+               CurrentTab = this.WorldPetsTab_mc;
+               break;
             case NewPipBoyShared.STATS_TAB_PREFIX:
                CurrentTab = this.TitlesPrefixTab_mc;
                break;
@@ -83,43 +89,47 @@ package
          SetTabVisibility();
       }
       
-      override public function ProcessUserEvent(strEventName:String) : Boolean
+      override public function ProcessUserEvent(param1:String) : Boolean
       {
-         var bhandled:Boolean = false;
-         switch(strEventName)
+         var _loc2_:Boolean = false;
+         switch(param1)
          {
             case "Stimpak":
                BSUIDataManager.dispatchEvent(new Event(NewPipBoyShared.STAT_USE_STIMPAK));
-               bhandled = true;
+               _loc2_ = true;
                break;
             case "Radaway":
                BSUIDataManager.dispatchEvent(new Event(NewPipBoyShared.STAT_USE_RADAWAY));
-               bhandled = true;
+               _loc2_ = true;
          }
-         if(!bhandled && Boolean(CurrentTab))
+         if(!_loc2_ && Boolean(CurrentTab))
          {
-            return CurrentTab.ProcessUserEvent(strEventName);
+            return CurrentTab.ProcessUserEvent(param1);
          }
-         return false;
+         return _loc2_;
       }
       
-      override public function SetPlatform(auiPlatform:uint, abPS3Switch:Boolean, auiController:uint, auiKeyboard:uint) : void
+      override public function SetPlatform(param1:uint, param2:Boolean, param3:uint, param4:uint) : void
       {
-         this.StatusTab_mc.SetPlatform(auiPlatform,abPS3Switch,auiController,auiKeyboard);
-         this.EffectsTab_mc.SetPlatform(auiPlatform,abPS3Switch,auiController,auiKeyboard);
-         this._PerksTab.SetPlatform(auiPlatform,abPS3Switch,auiController,auiKeyboard);
-         this.SPECIALTab_mc.SetPlatform(auiPlatform,abPS3Switch,auiController,auiKeyboard);
-         this.CollectionsTab_mc.SetPlatform(auiPlatform,abPS3Switch,auiController,auiKeyboard);
-         this.TitlesPrefixTab_mc.SetPlatform(auiPlatform,abPS3Switch,auiController,auiKeyboard);
-         this.TitlesSuffixTab_mc.SetPlatform(auiPlatform,abPS3Switch,auiController,auiKeyboard);
+         this.StatusTab_mc.SetPlatform(param1,param2,param3,param4);
+         this.EffectsTab_mc.SetPlatform(param1,param2,param3,param4);
+         this._PerksTab.SetPlatform(param1,param2,param3,param4);
+         this.SPECIALTab_mc.SetPlatform(param1,param2,param3,param4);
+         this.CollectionsTab_mc.SetPlatform(param1,param2,param3,param4);
+         if(this.WorldPetsTab_mc != null)
+         {
+            this.WorldPetsTab_mc.SetPlatform(param1,param2,param3,param4);
+         }
+         this.TitlesPrefixTab_mc.SetPlatform(param1,param2,param3,param4);
+         this.TitlesSuffixTab_mc.SetPlatform(param1,param2,param3,param4);
       }
       
-      override public function set SharedData(aData:Object) : void
+      override public function set SharedData(param1:Object) : void
       {
-         super.SharedData = aData;
+         super.SharedData = param1;
          if(CurrentTab == this.StatusTab_mc)
          {
-            this.StatusTab_mc.setSharedInfo(aData);
+            this.StatusTab_mc.setSharedInfo(param1);
          }
       }
    }
